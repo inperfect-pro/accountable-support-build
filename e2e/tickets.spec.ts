@@ -47,3 +47,13 @@ test('shows SLA targets and filters to breached tickets', async ({ page }) => {
   expect(await rows.count()).toBeGreaterThan(5)
   await expect(rows.filter({ hasNotText: 'Breached' })).toHaveCount(0)
 })
+
+test('shows the SLA targets on a ticket', async ({ page }) => {
+  await page.goto('/?sla=breached')
+
+  await page.locator('tbody tr a').first().click()
+
+  const sla = page.getByRole('region', { name: 'SLA targets' })
+  await expect(sla).toContainText('Reply')
+  await expect(sla).toContainText('Breached')
+})

@@ -36,3 +36,27 @@ export interface Ticket {
   first_reply_due_at: string
   solve_due_at: string
 }
+
+export type EventKind =
+  | 'customer_message'
+  | 'reply'
+  | 'note'
+  | 'status_change'
+  | 'priority_change'
+  | 'assignee_change'
+
+/** A message, or a change. A customer's message has no author. */
+export interface TicketEvent {
+  id: number
+  kind: EventKind
+  author: Person | null
+  body: string | null
+  old_value: string | null
+  new_value: string | null
+  created_at: string
+}
+
+export interface TicketDetail extends Ticket {
+  contact_email: string
+  events: TicketEvent[]
+}
