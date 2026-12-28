@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { PriorityPill, StatusPill } from '../../components/Pill'
 import { SlaTargets } from '../../components/SlaTargets'
 import { useOptions, useTicket } from '../../queries'
+import { TicketArticles } from '../knowledge/TicketArticles'
 import { useNow } from '../../sla'
 import { TicketSatisfaction } from '../satisfaction/TicketSatisfaction'
 import { Composer } from './Composer'
@@ -49,6 +50,7 @@ export function TicketPage() {
           </section>
           <TicketDetails ticket={ticket.data} options={options.data} />
           <TicketSatisfaction ticket={ticket.data} />
+          <TicketArticles ticketNumber={number} />
         </aside>
       </div>
     </div>

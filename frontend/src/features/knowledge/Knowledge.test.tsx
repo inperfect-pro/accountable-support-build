@@ -74,7 +74,10 @@ describe('the knowledge base', () => {
     open(<App />, '/articles/1')
 
     const linked = await screen.findByRole('region', { name: 'Linked tickets' })
-    expect(within(linked).getByText('Printer offline')).toBeInTheDocument()
+    expect(within(linked).getByRole('link', { name: 'Printer offline' })).toHaveAttribute(
+      'href',
+      '/tickets/1001',
+    )
   })
 
   it('edits an article and sends the changes', async () => {

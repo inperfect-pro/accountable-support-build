@@ -43,6 +43,7 @@ const detail: TicketDetail = {
 function open(ticket: TicketDetail = detail, after: TicketDetail = ticket) {
   const fetch = vi.fn(async (url: string, init?: RequestInit) => {
     if (url === '/api/options') return Response.json(options)
+    if (url.endsWith('/articles')) return Response.json([])
     if (url === '/api/tickets') return Response.json(tickets)
     if (url === '/api/tickets/9999') return new Response(null, { status: 404 })
     return Response.json(init?.method === 'GET' ? ticket : after)
@@ -66,6 +67,13 @@ const entries = () =>
   within(screen.getByRole('list', { name: 'Conversation' })).getAllByRole('listitem')
 
 describe('a ticket', () => {
+  it('has the help articles panel', async () => {
+    open()
+
+    const panel = await screen.findByRole('region', { name: 'Help articles' })
+    expect(await within(panel).findByText('No articles linked yet.')).toBeInTheDocument()
+  })
+
   it('shows the conversation in order, with notes and changes set apart', async () => {
     open()
 

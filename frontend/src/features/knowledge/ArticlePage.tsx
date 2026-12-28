@@ -39,7 +39,9 @@ export function ArticlePage() {
               <li key={ticket.number}>
                 <span className="mono">#{ticket.number}</span>
                 <span>
-                  <strong>{ticket.subject}</strong>
+                  <Link to={`/tickets/${ticket.number}`}>
+                    <strong>{ticket.subject}</strong>
+                  </Link>
                   <span className="secondary">{ticket.organization.name}</span>
                 </span>
                 <StatusPill status={ticket.status} />
