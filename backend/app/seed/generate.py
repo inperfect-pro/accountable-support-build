@@ -11,9 +11,8 @@ from backend.app import schema
 from backend.app.seed.articles import ARTICLES
 from backend.app.seed.people import CUSTOMERS, TEAM
 from backend.app.seed.scenarios import SCENARIOS, Scenario
+from backend.app.sla import TARGET_HOURS
 
-# Hours allowed for the first reply and for solving, by priority (docs/intent.md).
-TARGET_HOURS = {"Urgent": (1, 4), "High": (4, 24), "Normal": (8, 72), "Low": (24, 168)}
 PRIORITY_WEIGHTS = {"Low": 22, "Normal": 43, "High": 24, "Urgent": 11}
 
 # How many unsolved tickets to make, as (status, how close to its target).

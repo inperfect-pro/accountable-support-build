@@ -1,6 +1,7 @@
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { Field } from '../../components/Field'
 import { useOptions, useTickets } from '../../queries'
+import { useNow } from '../../sla'
 import { columns, type Column } from './columns'
 import { FILTER_KEYS, readListState, selectTickets } from './filters'
 
@@ -10,6 +11,7 @@ export function TicketListPage() {
   const [params, setParams] = useSearchParams()
   const added = (useLocation().state as { added?: number } | null)?.added
   const state = readListState(params)
+  const now = useNow()
 
   function change(changes: Record<string, string>) {
     setParams(
@@ -36,7 +38,7 @@ export function TicketListPage() {
   }
   if (!tickets.data || !options.data) return <p>Loading tickets…</p>
 
-  const shown = selectTickets(tickets.data, state)
+  const shown = selectTickets(tickets.data, state, now)
   const filtered = FILTER_KEYS.some((key) => state[key])
 
   const filters = [
@@ -60,6 +62,7 @@ export function TicketListPage() {
       label: 'Assignee',
       choices: [['none', 'Unassigned'], ...options.data.team.map((m) => [String(m.id), m.name])],
     },
+    { key: 'sla', label: 'SLA', choices: [['breached', 'Breached']] },
   ] as const
 
   return (
@@ -151,7 +154,7 @@ export function TicketListPage() {
               <tr key={ticket.number}>
                 {columns.map((column) => (
                   <td key={column.key} className={`col-${column.key}`}>
-                    {column.cell(ticket)}
+                    {column.cell(ticket, now)}
                   </td>
                 ))}
               </tr>

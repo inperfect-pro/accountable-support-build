@@ -181,7 +181,7 @@ textarea {
 
 .toolbar {
   display: grid;
-  grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
+  grid-template-columns: 2fr repeat(5, minmax(0, 1fr));
   gap: 12px;
   padding: 14px 16px;
 }
@@ -302,6 +302,46 @@ td:last-child {
 
 .priority-low {
   color: var(--muted);
+}
+
+.sla {
+  display: grid;
+  gap: 3px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.sla-target {
+  display: grid;
+  grid-template-columns: 2.8rem auto;
+  justify-items: start;
+  align-items: center;
+}
+
+.details .sla {
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.sla-label,
+.sla-met {
+  color: var(--muted);
+}
+
+.sla-close,
+.sla-breached {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.sla-close {
+  background: var(--marigold);
+}
+
+.sla-breached {
+  background: var(--raspberry-text);
+  color: #fff;
 }
 
 .form {

@@ -17,6 +17,7 @@ from backend.app.schema import (
     ticket_events,
     tickets,
 )
+from backend.app.sla import due_times
 
 router = APIRouter()
 
@@ -61,6 +62,8 @@ class Ticket(BaseModel):
     created_at: datetime
     first_replied_at: datetime | None
     solved_at: datetime | None
+    first_reply_due_at: datetime
+    solve_due_at: datetime
     rating: Rating | None
     # The customer's satisfaction link, once the ticket is solved.
     rating_token: str | None
@@ -103,8 +106,10 @@ def ticket_query() -> Select:
 
 
 def read_tickets(connection: Connection, query: Select) -> list[Ticket]:
-    return [
-        Ticket(
+    found = []
+    for row in connection.execute(query):
+        first_reply_due_at, solve_due_at = due_times(row.priority, row.created_at)
+        ticket = Ticket(
             number=row.id,
             subject=row.subject,
             contact=Person(id=row.contact_id, name=row.contact_name),
@@ -117,11 +122,13 @@ def read_tickets(connection: Connection, query: Select) -> list[Ticket]:
             created_at=row.created_at,
             first_replied_at=row.first_replied_at,
             solved_at=row.solved_at,
+            first_reply_due_at=first_reply_due_at,
+            solve_due_at=solve_due_at,
             rating=rating_of(row),
             rating_token=row.rating_token if row.status == "Solved" else None,
         )
-        for row in connection.execute(query)
-    ]
+        found.append(ticket)
+    return found
 
 
 @router.get("/options")
