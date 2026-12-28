@@ -1,0 +1,107 @@
+.article-search {
+  padding: 14px 16px;
+}
+
+.article-group h2,
+.article-tickets h2,
+.ticket-articles h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.article-group {
+  margin-bottom: 22px;
+}
+
+.article-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-card:hover {
+  background: #e6f8f3;
+}
+
+.article-card .secondary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.article-back {
+  margin: 0 0 8px;
+}
+
+.article-body,
+.article-tickets,
+.article-form {
+  max-width: 760px;
+}
+
+.article-body,
+.article-tickets {
+  padding: 20px 24px;
+}
+
+.article-body > p {
+  margin: 0;
+}
+
+.article-body > .article-text {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.article-tickets {
+  margin-top: 16px;
+}
+
+.ticket-articles {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.ticket-articles h2,
+.ticket-articles p {
+  margin: 0;
+}
+
+.article-tickets ul,
+.ticket-articles ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-tickets li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.ticket-articles li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
