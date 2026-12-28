@@ -51,6 +51,8 @@ function ticket(number: number, changes: Partial<Ticket>): Ticket {
     status: 'New',
     assignee: null,
     created_at: `2030-03-0${number - 1000}T09:00:00Z`,
+    first_reply_due_at: `2030-03-0${number - 1000}T17:00:00Z`,
+    solve_due_at: `2030-03-0${number - 999}T09:00:00Z`,
     first_replied_at: null,
     solved_at: null,
     ...changes,
@@ -63,6 +65,8 @@ export const tickets: Ticket[] = [
     priority: 'Low',
     status: 'Solved',
     assignee: options.team[0],
+    first_replied_at: '2030-03-01T10:00:00Z',
+    solved_at: '2030-03-01T12:00:00Z',
   }),
   ticket(1002, {
     subject: 'Cannot take bookings',

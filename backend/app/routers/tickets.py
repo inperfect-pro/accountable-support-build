@@ -16,6 +16,7 @@ from backend.app.schema import (
     ticket_events,
     tickets,
 )
+from backend.app.sla import due_times
 
 router = APIRouter()
 
@@ -54,6 +55,8 @@ class Ticket(BaseModel):
     created_at: datetime
     first_replied_at: datetime | None
     solved_at: datetime | None
+    first_reply_due_at: datetime
+    solve_due_at: datetime
 
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -83,8 +86,10 @@ def ticket_query() -> Select:
 
 
 def read_tickets(connection: Connection, query: Select) -> list[Ticket]:
-    return [
-        Ticket(
+    found = []
+    for row in connection.execute(query):
+        first_reply_due_at, solve_due_at = due_times(row.priority, row.created_at)
+        ticket = Ticket(
             number=row.id,
             subject=row.subject,
             contact=Person(id=row.contact_id, name=row.contact_name),
@@ -97,9 +102,11 @@ def read_tickets(connection: Connection, query: Select) -> list[Ticket]:
             created_at=row.created_at,
             first_replied_at=row.first_replied_at,
             solved_at=row.solved_at,
+            first_reply_due_at=first_reply_due_at,
+            solve_due_at=solve_due_at,
         )
-        for row in connection.execute(query)
-    ]
+        found.append(ticket)
+    return found
 
 
 @router.get("/options")

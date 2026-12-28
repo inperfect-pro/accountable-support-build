@@ -33,4 +33,6 @@ export interface Ticket {
   created_at: string
   first_replied_at: string | null
   solved_at: string | null
+  first_reply_due_at: string
+  solve_due_at: string
 }

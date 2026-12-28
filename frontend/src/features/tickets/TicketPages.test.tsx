@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../../App'
 import { options, tickets } from './testData'
 
@@ -55,6 +55,50 @@ describe('the ticket list', () => {
     expect(within(rows()[0]).getByText('#1003')).toBeInTheDocument()
     await user.click(header)
     expect(within(rows()[0]).getByText('#1001')).toBeInTheDocument()
+  })
+})
+
+describe('SLA targets in the list', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  // #1001 was solved in time, #1002 is past its reply target and #1003 is new.
+  const atNoon = () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime('2030-03-03T12:00:00Z')
+  }
+
+  it('shows how each target stands', async () => {
+    atNoon()
+    open('/?sort=number&direction=asc')
+    await screen.findByText('3 tickets')
+
+    expect(rows()[0]).toHaveTextContent('ReplyMetSolveMet')
+    expect(rows()[1]).toHaveTextContent('ReplyBreached by 19h')
+    expect(rows()[2]).toHaveTextContent('Reply5h leftSolve21h left')
+  })
+
+  it('filters to breached tickets', async () => {
+    atNoon()
+    const user = userEvent.setup()
+    open('/')
+
+    await user.selectOptions(await screen.findByLabelText('SLA'), 'Breached')
+
+    expect(screen.getByText('1 of 3 tickets')).toBeInTheDocument()
+    expect(within(rows()[0]).getByText('#1002')).toBeInTheDocument()
+  })
+
+  it('sorts the most urgent first, then finished tickets', async () => {
+    atNoon()
+    const user = userEvent.setup()
+    open('/')
+
+    await user.click(await screen.findByRole('button', { name: 'SLA' }))
+
+    const numbers = rows().map((row) => within(row).getByText(/^#/).textContent)
+    expect(numbers).toEqual(['#1002', '#1003', '#1001'])
   })
 })
 

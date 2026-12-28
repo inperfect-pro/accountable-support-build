@@ -35,3 +35,15 @@ test('adds a ticket that survives a refresh, then finds it', async ({ page }) =>
   await expect(page.getByLabel('Search', { exact: true })).toHaveValue('till will not')
   await expect(row).toBeVisible()
 })
+
+test('shows SLA targets and filters to breached tickets', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText(/^\d+ tickets$/)).toBeVisible()
+
+  await page.getByLabel('SLA', { exact: true }).selectOption('Breached')
+
+  await expect(page.getByText(/^\d+ of \d+ tickets$/)).toBeVisible()
+  const rows = page.locator('tbody tr')
+  expect(await rows.count()).toBeGreaterThan(5)
+  await expect(rows.filter({ hasNotText: 'Breached' })).toHaveCount(0)
+})
