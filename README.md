@@ -20,7 +20,7 @@ npm run dev
 
 The first run downloads what it needs. Open http://localhost:5180. The API runs on port 8780.
 
-So far the app has the foundation (the ticket list, with search, filters and sortable columns, and a form to add a ticket), ticket detail and a knowledge base. Opening a ticket shows its conversation and history, where you can reply, add an internal note, record the customer's answer, and change the status, priority or assignee. The knowledge base holds help articles that you can search, write and edit, each showing the tickets linked to it. A ticket has a panel where you can search the articles and link or unlink them. It starts with about 150 sample tickets, dated relative to the day the database is created. Changes are kept in `data/support.db`.
+So far the app has the foundation (the ticket list, with search, filters and sortable columns, and a form to add a ticket), ticket detail, a knowledge base and customer satisfaction ratings. Opening a ticket shows its conversation and history, where you can reply, add an internal note, record the customer's answer, and change the status, priority or assignee. The knowledge base holds help articles that you can search, write and edit, each showing the tickets linked to it. A ticket has a panel where you can search the articles and link or unlink them. A solved ticket with no rating shows a "Rating link" in the list and on the ticket, which opens the page where the customer rates the answer from 1 to 5 and can leave a comment. No email is sent. It starts with about 150 sample tickets, dated relative to the day the database is created. Changes are kept in `data/support.db`.
 
 | Command | What it does |
 |---|---|
