@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { PriorityPill, StatusPill } from '../../components/Pill'
 import { useOptions, useTicket } from '../../queries'
+import { TicketSatisfaction } from '../satisfaction/TicketSatisfaction'
 import { Composer } from './Composer'
 import { Conversation } from './Conversation'
 import { TicketDetails } from './TicketDetails'
@@ -41,6 +42,7 @@ export function TicketPage() {
         </div>
         <aside className="ticket-side">
           <TicketDetails ticket={ticket.data} options={options.data} />
+          <TicketSatisfaction ticket={ticket.data} />
         </aside>
       </div>
     </div>

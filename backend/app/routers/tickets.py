@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, StringConstraints
-from sqlalchemy import Connection, Select, insert, select
+from sqlalchemy import Connection, Row, Select, insert, select
 
 from backend.app.db import Database
 from backend.app.schema import (
@@ -12,6 +12,7 @@ from backend.app.schema import (
     STATUSES,
     contacts,
     organizations,
+    ratings,
     team_members,
     ticket_events,
     tickets,
@@ -43,6 +44,12 @@ class Options(BaseModel):
     statuses: list[str]
 
 
+class Rating(BaseModel):
+    score: int
+    comment: str | None
+    created_at: datetime
+
+
 class Ticket(BaseModel):
     number: int
     subject: str
@@ -54,6 +61,15 @@ class Ticket(BaseModel):
     created_at: datetime
     first_replied_at: datetime | None
     solved_at: datetime | None
+    rating: Rating | None
+    # The customer's satisfaction link, once the ticket is solved.
+    rating_token: str | None
+
+
+def rating_of(row: Row) -> Rating | None:
+    if row.score is None:
+        return None
+    return Rating(score=row.score, comment=row.comment, created_at=row.rated_at)
 
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -75,10 +91,14 @@ def ticket_query() -> Select:
             organizations.c.id.label("organization_id"),
             organizations.c.name.label("organization_name"),
             team_members.c.name.label("assignee_name"),
+            ratings.c.score,
+            ratings.c.comment,
+            ratings.c.created_at.label("rated_at"),
         )
         .join(contacts, tickets.c.contact_id == contacts.c.id)
         .join(organizations, contacts.c.organization_id == organizations.c.id)
         .outerjoin(team_members, tickets.c.assignee_id == team_members.c.id)
+        .outerjoin(ratings, ratings.c.ticket_id == tickets.c.id)
     )
 
 
@@ -97,6 +117,8 @@ def read_tickets(connection: Connection, query: Select) -> list[Ticket]:
             created_at=row.created_at,
             first_replied_at=row.first_replied_at,
             solved_at=row.solved_at,
+            rating=rating_of(row),
+            rating_token=row.rating_token if row.status == "Solved" else None,
         )
         for row in connection.execute(query)
     ]
