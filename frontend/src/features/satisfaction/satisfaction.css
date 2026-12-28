@@ -72,3 +72,18 @@
   margin-top: 6px;
   font-weight: 400;
 }
+
+.ticket-satisfaction {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.ticket-satisfaction h2,
+.ticket-satisfaction p {
+  margin: 0;
+}
+
+.ticket-satisfaction h2 {
+  font-size: 1.05rem;
+}

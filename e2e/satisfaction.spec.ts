@@ -19,4 +19,10 @@ test('a customer rates a solved ticket, and the team sees it', async ({ page }) 
   const row = page.getByRole('row', { name: new RegExp(number) })
   await expect(row).toContainText('5 / 5')
   await expect(row).toContainText('Fixed while we were on the phone.')
+
+  // The ticket shows it too.
+  await row.getByRole('link').first().click()
+  const panel = page.getByRole('region', { name: 'Satisfaction' })
+  await expect(panel).toContainText('5 / 5')
+  await expect(panel).toContainText('Fixed while we were on the phone.')
 })
