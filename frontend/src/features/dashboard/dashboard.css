@@ -1,0 +1,106 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.tile {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+}
+
+.tile dt {
+  font-weight: 600;
+}
+
+.tile dd {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.tile .tile-value {
+  margin: 6px 0 2px;
+  font: 500 2.1rem/1.2 var(--font-mono);
+  letter-spacing: -0.03em;
+}
+
+.tile-sea-green {
+  background: var(--sea-green);
+}
+
+.tile-raspberry {
+  background: var(--raspberry-text);
+  color: #fff;
+}
+
+.tile-marigold {
+  background: var(--marigold);
+}
+
+.tile-coral {
+  background: var(--coral);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart {
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.chart.wide {
+  grid-column: 1 / -1;
+}
+
+.chart h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.chart-note {
+  margin: 2px 0 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.chart summary {
+  margin-top: 8px;
+  color: var(--cerulean-text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.chart details table {
+  font-size: 0.85rem;
+}
+
+.chart details :is(th, td) {
+  padding: 4px 8px;
+}
