@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router'
 import { PriorityPill, StatusPill } from '../../components/Pill'
+import { SlaTargets } from '../../components/SlaTargets'
 import { useOptions, useTicket } from '../../queries'
 import { TicketArticles } from '../knowledge/TicketArticles'
+import { useNow } from '../../sla'
 import { TicketSatisfaction } from '../satisfaction/TicketSatisfaction'
 import { Composer } from './Composer'
 import { Conversation } from './Conversation'
@@ -11,6 +13,7 @@ export function TicketPage() {
   const number = Number(useParams().number)
   const ticket = useTicket(number)
   const options = useOptions()
+  const now = useNow()
 
   if (ticket.isError || options.isError) {
     return (
@@ -42,6 +45,9 @@ export function TicketPage() {
           <Composer ticket={ticket.data} />
         </div>
         <aside className="ticket-side">
+          <section className="panel details" aria-label="SLA targets">
+            <SlaTargets ticket={ticket.data} now={now} />
+          </section>
           <TicketDetails ticket={ticket.data} options={options.data} />
           <TicketSatisfaction ticket={ticket.data} />
           <TicketArticles ticketNumber={number} />

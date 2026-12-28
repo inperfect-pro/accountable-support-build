@@ -88,6 +88,18 @@ describe('a ticket', () => {
     expect(status).toHaveTextContent('Status changed from New to Open by Jordan Blake')
   })
 
+  it('shows how each SLA target stands', async () => {
+    // #1002 was raised at 09:00 the day before, with its reply due at 17:00.
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime('2030-03-03T06:00:00Z')
+    open({ ...detail, first_replied_at: '2030-03-02T13:00:00Z' })
+
+    const sla = await screen.findByRole('region', { name: 'SLA targets' })
+
+    expect(sla).toHaveTextContent('ReplyMetSolve3h left')
+    vi.useRealTimers()
+  })
+
   it.each([
     ['Reply', 'reply', 'Send reply'],
     ['Internal note', 'note', 'Add note'],
