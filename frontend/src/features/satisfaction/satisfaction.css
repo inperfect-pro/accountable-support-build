@@ -1,0 +1,74 @@
+.rating-comment {
+  display: -webkit-box;
+  max-width: 220px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rating-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.rating-page .panel {
+  padding: 28px;
+}
+
+.rating-page form {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.rating-page .field {
+  width: 100%;
+}
+
+.rating-page fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+}
+
+.rating-page legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.scores label {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px 4px;
+  border-radius: 8px;
+  background: var(--page);
+  font-size: 0.85rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.scores label:has(:checked) {
+  background: var(--sea-green);
+  font-weight: 600;
+}
+
+.scores input {
+  accent-color: var(--midnight);
+  width: auto;
+}
+
+.rating-page q {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+}

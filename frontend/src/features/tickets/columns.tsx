@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { PriorityPill, StatusPill } from '../../components/Pill'
+import { RatingCell } from '../satisfaction/RatingCell'
 import { formatDateTime } from '../../format'
 import type { Ticket } from '../../types'
 
@@ -66,6 +67,14 @@ export const columns: Column[] = [
     label: 'Created',
     value: (t) => Date.parse(t.created_at),
     cell: (t) => <span className="mono">{formatDateTime(t.created_at)}</span>,
+    descendingFirst: true,
+  },
+  {
+    key: 'rating',
+    label: 'Rating',
+    // Unrated sorts below the lowest score.
+    value: (t) => t.rating?.score ?? 0,
+    cell: (t) => <RatingCell ticket={t} />,
     descendingFirst: true,
   },
 ]
