@@ -6,4 +6,26 @@ Make your own copy with **Use this template** rather than a fork. The steps are 
 
 ## Running the app
 
-Nothing to run yet. The agents fill this in as they build the app.
+Install these first:
+
+- [Node.js](https://nodejs.org/) 24 or later
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches Python 3.12 itself
+- [Google Chrome](https://www.google.com/chrome/), only for the end-to-end tests
+
+Then, in this folder:
+
+```
+npm run dev
+```
+
+The first run downloads what it needs. Open http://localhost:5180. The API runs on port 8780.
+
+So far the app has the foundation: the ticket list, with search, filters and sortable columns, and a form to add a ticket. It starts with about 150 sample tickets, dated relative to the day the database is created. Changes are kept in `data/support.db`.
+
+| Command | What it does |
+|---|---|
+| `npm run seed` | Puts the sample data back, after asking |
+| `npm test` | Runs all the tests, including the end-to-end tests in Chrome |
+| `npm run check:quick` | Runs the type checks and unit tests |
+
+The end-to-end tests use ports 5181 and 8781 and a database of their own, so they can run while the app is running.
