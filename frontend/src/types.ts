@@ -35,6 +35,24 @@ export interface Ticket {
   solved_at: string | null
   first_reply_due_at: string
   solve_due_at: string
+  rating: Rating | null
+  /** The customer's satisfaction link, once the ticket is solved. */
+  rating_token: string | null
+}
+
+export interface Rating {
+  score: number
+  comment: string | null
+  created_at: string
+}
+
+/** What a customer's satisfaction link shows. */
+export interface RatingPage {
+  number: number
+  subject: string
+  contact_name: string
+  solved: boolean
+  rating: Rating | null
 }
 
 export type EventKind =

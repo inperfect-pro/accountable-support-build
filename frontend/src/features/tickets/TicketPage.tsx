@@ -3,6 +3,7 @@ import { PriorityPill, StatusPill } from '../../components/Pill'
 import { SlaTargets } from '../../components/SlaTargets'
 import { useOptions, useTicket } from '../../queries'
 import { useNow } from '../../sla'
+import { TicketSatisfaction } from '../satisfaction/TicketSatisfaction'
 import { Composer } from './Composer'
 import { Conversation } from './Conversation'
 import { TicketDetails } from './TicketDetails'
@@ -47,6 +48,7 @@ export function TicketPage() {
             <SlaTargets ticket={ticket.data} now={now} />
           </section>
           <TicketDetails ticket={ticket.data} options={options.data} />
+          <TicketSatisfaction ticket={ticket.data} />
         </aside>
       </div>
     </div>
