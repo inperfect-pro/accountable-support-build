@@ -1,8 +1,14 @@
-import { Link, NavLink, useRoutes } from 'react-router'
-import { navigation, routes } from './registry'
+import { Link, NavLink, Outlet, useRoutes } from 'react-router'
+import { bareRoutes, navigation, routes } from './registry'
 
 export function App() {
-  const page = useRoutes([...routes, { path: '*', element: <NotFound /> }])
+  return useRoutes([
+    ...bareRoutes,
+    { element: <Layout />, children: [...routes, { path: '*', element: <NotFound /> }] },
+  ])
+}
+
+function Layout() {
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -21,7 +27,9 @@ export function App() {
           ))}
         </nav>
       </aside>
-      <main>{page}</main>
+      <main>
+        <Outlet />
+      </main>
     </div>
   )
 }

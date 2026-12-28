@@ -7,11 +7,11 @@ import { App } from '../../App'
 import { options, tickets } from './testData'
 
 /** The whole app, with the API answered from the test data. */
-function open(path: string) {
+function open(path: string, listed = tickets) {
   const fetch = vi.fn(async (url: string, init?: RequestInit) => {
     if (init?.method === 'POST')
       return Response.json({ ...tickets[2], number: 1004 }, { status: 201 })
-    return Response.json(url === '/api/options' ? options : tickets)
+    return Response.json(url === '/api/options' ? options : listed)
   })
   vi.stubGlobal('fetch', fetch)
   render(
@@ -55,6 +55,23 @@ describe('the ticket list', () => {
     expect(within(rows()[0]).getByText('#1003')).toBeInTheDocument()
     await user.click(header)
     expect(within(rows()[0]).getByText('#1001')).toBeInTheDocument()
+  })
+})
+
+describe('ratings in the list', () => {
+  it('shows the score and comment of a rated ticket', async () => {
+    open('/')
+
+    expect(await screen.findByText('4 / 5')).toBeInTheDocument()
+    expect(screen.getByText('All working now.')).toBeInTheDocument()
+  })
+
+  it('links a solved, unrated ticket to its satisfaction page', async () => {
+    const solved = { ...tickets[0], rating: null }
+    open('/', [solved])
+
+    const link = await screen.findByRole('link', { name: `Rating link for ticket #1001` })
+    expect(link).toHaveAttribute('href', '/satisfaction/abc')
   })
 })
 

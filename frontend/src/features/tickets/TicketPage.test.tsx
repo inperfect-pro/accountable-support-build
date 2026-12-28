@@ -128,6 +128,30 @@ describe('a ticket', () => {
     expect(screen.getByRole('button', { name: 'Record answer' })).toBeEnabled()
   })
 
+  it('shows the customer’s rating', async () => {
+    const rating = { score: 2, comment: 'Took too long.', created_at: '2030-03-02T09:00:00Z' }
+    open({ ...detail, status: 'Solved', rating, rating_token: 'abc' })
+
+    const panel = await screen.findByRole('region', { name: 'Satisfaction' })
+    expect(panel).toHaveTextContent('2 / 5')
+    expect(panel).toHaveTextContent('Took too long.')
+    expect(within(panel).queryByRole('link')).not.toBeInTheDocument()
+  })
+
+  it('links a solved, unrated ticket to its satisfaction page', async () => {
+    open({ ...detail, status: 'Solved', rating_token: 'abc' })
+
+    const panel = await screen.findByRole('region', { name: 'Satisfaction' })
+    expect(within(panel).getByRole('link')).toHaveAttribute('href', '/satisfaction/abc')
+  })
+
+  it('has nothing on satisfaction until it is solved', async () => {
+    open()
+
+    await screen.findByRole('list', { name: 'Conversation' })
+    expect(screen.queryByRole('region', { name: 'Satisfaction' })).not.toBeInTheDocument()
+  })
+
   it('says when there is no such ticket', async () => {
     open({ ...detail, number: 9999 })
 
