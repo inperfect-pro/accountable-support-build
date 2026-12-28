@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { PriorityPill, StatusPill } from '../../components/Pill'
 import { formatDateTime } from '../../format'
 import type { Ticket } from '../../types'
@@ -28,7 +29,11 @@ export const columns: Column[] = [
     key: 'subject',
     label: 'Subject',
     value: (t) => t.subject,
-    cell: (t) => <span className="subject">{t.subject}</span>,
+    cell: (t) => (
+      <Link to={`/tickets/${t.number}`} className="subject">
+        {t.subject}
+      </Link>
+    ),
   },
   {
     key: 'customer',
