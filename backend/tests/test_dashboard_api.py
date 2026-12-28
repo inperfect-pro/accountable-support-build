@@ -130,3 +130,21 @@ def test_serves_the_sample_data(client) -> None:
     assert body["open_tickets"] == sum(t["status"] != "Solved" for t in every)
     assert body["open_breached"] > 0
     assert body["rating_count"] == sum(w["rating_count"] for w in body["weeks"])
+
+
+def test_breaches_agree_with_the_due_times_on_the_tickets(client) -> None:
+    """The list flags breaches from the due times the API gives each ticket."""
+    body = client.get("/api/dashboard").json()
+    every = client.get("/api/tickets").json()
+    now = datetime.now(UTC)
+
+    def at(value: str | None) -> datetime:
+        return now if value is None else datetime.fromisoformat(value)
+
+    replies = sum(
+        at(t["first_replied_at"] or t["solved_at"]) > at(t["first_reply_due_at"]) for t in every
+    )
+    solves = sum(at(t["solved_at"]) > at(t["solve_due_at"]) for t in every)
+
+    assert sum(p["reply_breaches"] for p in body["priorities"]) == replies
+    assert sum(p["solve_breaches"] for p in body["priorities"]) == solves

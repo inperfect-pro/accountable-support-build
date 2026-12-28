@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PriorityPill, StatusPill } from '../../components/Pill'
+import { SlaTargets } from '../../components/SlaTargets'
 import { RatingCell } from '../satisfaction/RatingCell'
 import { formatDateTime } from '../../format'
 import type { Ticket } from '../../types'
@@ -10,7 +11,7 @@ export interface Column {
   label: string
   /** What the column sorts by. */
   value: (ticket: Ticket) => string | number
-  cell: (ticket: Ticket) => ReactNode
+  cell: (ticket: Ticket, now: number) => ReactNode
   /** Sort high to low on the first click. */
   descendingFirst?: boolean
 }
@@ -59,6 +60,16 @@ export const columns: Column[] = [
     label: 'Status',
     value: (t) => STATUS_RANK[t.status],
     cell: (t) => <StatusPill status={t.status} />,
+  },
+  {
+    key: 'sla',
+    label: 'SLA',
+    // The earliest target still running, so the most urgent sorts first.
+    value: (t) => {
+      if (t.solved_at) return Number.MAX_SAFE_INTEGER
+      return Date.parse(t.first_replied_at ? t.solve_due_at : t.first_reply_due_at)
+    },
+    cell: (t, now) => <SlaTargets ticket={t} now={now} />,
   },
   {
     key: 'assignee',

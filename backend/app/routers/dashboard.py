@@ -9,7 +9,7 @@ from sqlalchemy import Connection, select
 
 from backend.app.db import Database
 from backend.app.schema import PRIORITIES, ratings, tickets
-from backend.app.seed.generate import TARGET_HOURS
+from backend.app.sla import TARGET_HOURS, due_times
 
 router = APIRouter()
 
@@ -89,9 +89,11 @@ def build_dashboard(connection: Connection, now: datetime) -> Dashboard:
         mine = [t for t in found if t.priority == priority]
         reply_breaches = solve_breaches = 0
         for t in mine:
-            # A clock that is still running is measured up to now.
-            late_reply = hours(t.created_at, t.first_replied_at or t.solved_at or now) > reply_target
-            late_solve = hours(t.created_at, t.solved_at or now) > solve_target
+            # The same rule as the list and the ticket (frontend/src/sla.ts): a clock
+            # still running is measured to now, and solving ends the reply clock too.
+            reply_due, solve_due = due_times(priority, t.created_at)
+            late_reply = (t.first_replied_at or t.solved_at or now) > reply_due
+            late_solve = (t.solved_at or now) > solve_due
             reply_breaches += late_reply
             solve_breaches += late_solve
             open_breached += t.status != "Solved" and (late_reply or late_solve)
