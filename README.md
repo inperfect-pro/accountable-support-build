@@ -20,7 +20,7 @@ npm run dev
 
 The first run downloads what it needs. Open http://localhost:5180. The API runs on port 8780.
 
-So far the app has the foundation: the ticket list, with search, filters and sortable columns, and a form to add a ticket. Each ticket shows the time left on its first reply and solving targets (SLA), marks one that is close (a fifth of its time or less) and flags one that is breached, and the list can be filtered to breached tickets. It starts with about 150 sample tickets, dated relative to the day the database is created. Changes are kept in `data/support.db`.
+So far the app has the foundation (the ticket list, with search, filters and sortable columns, and a form to add a ticket) and a knowledge base of help articles that you can search, write and edit, each showing the tickets linked to it. Each ticket in the list shows the time left on its first reply and solving targets (SLA), marks one that is close (a fifth of its time or less) and flags one that is breached, and the list can be filtered to breached tickets. It starts with about 150 sample tickets, dated relative to the day the database is created. Changes are kept in `data/support.db`.
 
 | Command | What it does |
 |---|---|
